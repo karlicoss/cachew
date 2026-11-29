@@ -629,7 +629,7 @@ def cachew_wrapper[**P, ItemT](
                     new_hash_d=new_hash_d,
                 )
                 if missing_synthetic_values is not None:
-                    synthetic_kwargs = dict(kwargs)
+                    synthetic_kwargs: dict[str, Any] = dict(kwargs)
                     synthetic_kwargs[_synthetic.CACHEW_CACHED] = session.cached_items()
                     synthetic_kwargs[synthetic_key] = missing_synthetic_values
                     source_kwargs = synthetic_kwargs
